@@ -1,0 +1,438 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون ریاضی سوم دبستان - فصل ۲</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .container {
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 700px;
+    padding: 35px 30px;
+    animation: slideUp 0.5s ease;
+  }
+  @keyframes slideUp {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  h1 {
+    text-align: center;
+    color: #4a3f8f;
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  .counter {
+    text-align: center;
+    color: #667eea;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+  .question {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .option {
+    background: #f5f6ff;
+    border: 2px solid #e0e3ff;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: right;
+    font-family: inherit;
+    color: #333;
+  }
+  .option:hover {
+    background: #e8eaff;
+    border-color: #667eea;
+    transform: translateX(-5px);
+  }
+  .option.correct {
+    background: #d4f8d4;
+    border-color: #4caf50;
+    color: #1b5e20;
+  }
+  .option.wrong {
+    background: #ffd6d6;
+    border-color: #f44336;
+    color: #b71c1c;
+  }
+  .option:disabled { cursor: default; }
+  .option:disabled:hover { transform: none; }
+  .input-box {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e0e3ff;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    text-align: center;
+    outline: none;
+    transition: border 0.25s;
+  }
+  .input-box:focus { border-color: #667eea; }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+  .btn:disabled { opacity:0.5; cursor:default; transform:none; box-shadow:none; }
+  .feedback {
+    text-align: center;
+    font-weight: 700;
+    margin-top: 15px;
+    font-size: 1rem;
+    min-height: 24px;
+  }
+  .feedback.ok { color: #4caf50; }
+  .feedback.no { color: #f44336; }
+  .result {
+    text-align: center;
+    animation: slideUp 0.5s ease;
+  }
+  .result .emoji { font-size: 4rem; margin-bottom: 10px; }
+  .result h2 { color: #4a3f8f; margin-bottom: 15px; }
+  .score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  .score-circle .num { font-size: 2.4rem; line-height:1; }
+  .score-circle .total { font-size: 0.9rem; opacity:0.9; }
+  .result p { color:#555; margin-bottom: 8px; font-size: 1.05rem; }
+  .teacher {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px dashed #e0e3ff;
+    color: #764ba2;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .teacher small { display:block; color:#999; font-weight:400; font-size:0.8rem; margin-bottom:4px; }
+  .restart {
+    margin-top: 20px;
+    background: #f5f6ff;
+    color: #4a3f8f;
+    border: 2px solid #667eea;
+  }
+</style>
+</head>
+<body>
+<div class="container" id="app">
+
+  <div id="startScreen">
+    <h1>🎯 آزمون ریاضی سوم دبستان</h1>
+    <p class="subtitle">فصل ۲: عددهای چهار رقمی</p>
+    <p style="text-align:center; color:#555; line-height:2; font-size:1rem;">
+      ۲۴ سؤال در سطح کتاب درسی<br>
+      خواندن و نوشتن اعداد، ارزش مکانی، ارزش پول،<br>
+      مقایسه اعداد، تقریب و الگوها
+    </p>
+    <button class="btn" onclick="startQuiz()">شروع آزمون 🚀</button>
+    <div class="teacher" style="text-align:center;">
+      <small>طراح آزمون</small>
+      آموزگار مهلا نوروزپور
+    </div>
+  </div>
+
+  <div id="quizScreen" style="display:none;">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="counter" id="counter"></div>
+    <div class="question" id="questionText"></div>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>سؤال بعدی ←</button>
+  </div>
+
+  <div id="resultScreen" style="display:none;">
+    <div class="result">
+      <div class="emoji" id="resultEmoji"></div>
+      <h2 id="resultTitle"></h2>
+      <div class="score-circle" id="scoreCircle">
+        <span class="num" id="scoreNum"></span>
+        <span class="total" id="scoreTotal"></span>
+      </div>
+      <p id="resultMsg"></p>
+      <p id="resultDetail"></p>
+      <div class="teacher">
+        <small>آموزگار</small>
+        مهلا نوروزپور
+      </div>
+      <button class="btn restart" onclick="location.reload()">🔄 آزمون مجدد</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  { type:"mc", q:"عدد «سه هزار و چهل و پنج» با کدام گزینه نوشته می‌شود؟", opts:["۳۴۵","۳۰۴۵","۳۴۰۵","۳۰۰۴۵"], ans:1 },
+  { type:"mc", q:"در عدد ۴۷۲۸، رقم ۷ در کدام مرتبه است؟", opts:["یکان","دهگان","صدگان","هزارگان"], ans:2 },
+  { type:"input", q:"در عدد ۵۰۹۳، رقمی که در مرتبه دهگان است، چند است؟", ans:"9", display:"۹" },
+  { type:"mc", q:"«هشت هزار و ششصد و بیست» با کدام گزینه نوشته می‌شود؟", opts:["۸۰۶۲","۸۶۲۰","۸۶۰۲","۸۰۰۶۲"], ans:1 },
+  { type:"tf", q:"در عدد ۴۶۲۱، ارزش رقم ۶ برابر ۶۰۰ است.", ans:true },
+  { type:"input", q:"با رقم‌های ۰، ۳، ۵، ۸ (بدون تکرار) کوچک‌ترین عدد چهار رقمی را بنویسید.", ans:"3058", display:"۳۰۵۸" },
+  { type:"mc", q:"کدام عدد بزرگ‌تر است؟", opts:["۳۹۸۷","۴۰۱۲","۳۹۹۹","۴۰۰۱"], ans:1 },
+  { type:"tf", q:"عدد ۵۹۹۹ از عدد ۶۰۰۰ بزرگ‌تر است.", ans:false },
+  { type:"mc", q:"کدام مجموعه از کوچک به بزرگ مرتب شده است؟", opts:["۲۳۴۵ ، ۲۳۵۴ ، ۲۴۵۳","۲۳۵۴ ، ۲۳۴۵ ، ۲۴۵۳","۲۴۵۳ ، ۲۳۵۴ ، ۲۳۴۵","۲۳۴۵ ، ۲۴۵۳ ، ۲۳۵۴"], ans:0 },
+  { type:"mc", q:"کدام عدد کوچک‌تر از ۳۷۵۰ است؟", opts:["۳۷۵۱","۳۷۶۰","۳۶۹۹","۳۸۰۰"], ans:2 },
+  { type:"mc", q:"۳ اسکناس هزار تومانی و ۲ سکه صد تومانی، روی هم چند تومان است؟", opts:["۳۲۰۰ تومان","۳۰۲۰ تومان","۵۰۰ تومان","۳۲۰ تومان"], ans:0 },
+  { type:"tf", q:"۱ تومان برابر ۱۰ ریال است.", ans:true },
+  { type:"mc", q:"اگر ۵۰۰۰ تومان داشته باشید و کالایی به قیمت ۳۲۰۰ تومان بخرید، چقدر پول باقی می‌ماند؟", opts:["۱۸۰۰ تومان","۲۲۰۰ تومان","۲۸۰۰ تومان","۸۲۰۰ تومان"], ans:0 },
+  { type:"input", q:"۲۵۰۰ تومان برابر چند ریال است؟ (فقط عدد بنویسید)", ans:"25000", display:"۲۵۰۰۰" },
+  { type:"mc", q:"کدام مجموعه پول بیشترین ارزش را دارد؟", opts:["۲ اسکناس هزار تومانی + ۶ سکه صد تومانی","۱ اسکناس دو هزار تومانی + ۳ سکه صد تومانی","۲۵ سکه صد تومانی","۱ اسکناس هزار تومانی + ۱۵ سکه صد تومانی"], ans:0 },
+  { type:"mc", q:"عدد ۳۵۰۰ به نزدیک‌ترین هزار تقریب زده می‌شود. نتیجه کدام است؟", opts:["۳۰۰۰","۴۰۰۰","۳۵۰۰","۵۰۰۰"], ans:1 },
+  { type:"tf", q:"تقریب عدد ۴۲۸۶ با حذف یکان برابر ۴۲۸۰ است.", ans:true },
+  { type:"mc", q:"کدام عدد پس از تقریب با حذف دهگان برابر ۵۷۰۰ می‌شود؟", opts:["۵۷۴۳","۵۷۶۸","۵۶۵۰","۵۷۹۹"], ans:0 },
+  { type:"mc", q:"تقریب عدد ۶۸۵۲ با حذف صدگان کدام است؟", opts:["۶۰۰۰","۶۸۰۰","۷۰۰۰","۶۹۰۰"], ans:2 },
+  { type:"mc", q:"در ماشین ورودی-خروجی، ورودی ۲۴۰۰ است و قانون «۳۰۰ تا کم کن» اعمال می‌شود. خروجی چند است؟", opts:["۲۱۰۰","۲۷۰۰","۲۳۰۰","۲۰۰۰"], ans:0 },
+  { type:"input", q:"الگوی عددی را کامل کنید: ۱۲۰۰ ، ۱۴۰۰ ، ۱۶۰۰ ، ... ، ۲۰۰۰", ans:"1800", display:"۱۸۰۰" },
+  { type:"mc", q:"در الگوی ۱۰۰۰، ۲۰۰۰، ۳۰۰۰، ۴۰۰۰ هر بار چقدر اضافه می‌شود؟", opts:["۱۰۰","۵۰۰","۱۰۰۰","۲۰۰۰"], ans:2 },
+  { type:"tf", q:"در الگوی ۵۰۰، ۱۰۰۰، ۱۵۰۰، ۲۰۰۰ عدد بعدی ۲۵۰۰ است.", ans:true },
+  { type:"mc", q:"اگر از ۱۰۰۰ شروع کنیم و هر بار ۲۰۰ اضافه کنیم، عدد پنجم کدام است؟", opts:["۱۶۰۰","۱۸۰۰","۲۰۰۰","۲۲۰۰"], ans:1 }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+const $ = id => document.getElementById(id);
+
+function startQuiz() {
+  $("startScreen").style.display = "none";
+  $("quizScreen").style.display = "block";
+  current = 0; score = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[current];
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+  $("nextBtn").disabled = true;
+  $("nextBtn").textContent = (current === questions.length - 1) ? "دیدن نتیجه 🏁" : "سؤال بعدی ←";
+  $("progressFill").style.width = (current / questions.length) * 100 + "%";
+  $("counter").textContent = `سؤال ${toFa(current+1)} از ${toFa(questions.length)}`;
+  $("questionText").textContent = q.q;
+  const box = $("optionsBox");
+  box.innerHTML = "";
+
+  if (q.type === "mc") {
+    q.opts.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = "option";
+      btn.textContent = opt;
+      btn.onclick = () => checkMC(i, btn);
+      box.appendChild(btn);
+    });
+  } else if (q.type === "tf") {
+    [["درست", true], ["غلط", false]].forEach(([label, val]) => {
+      const btn = document.createElement("button");
+      btn.className = "option";
+      btn.textContent = label;
+      btn.onclick = () => checkTF(val, btn);
+      box.appendChild(btn);
+    });
+  } else if (q.type === "input") {
+    const inp = document.createElement("input");
+    inp.className = "input-box";
+    inp.id = "answerInput";
+    inp.placeholder = "پاسخ خود را بنویسید...";
+    inp.inputMode = "numeric";
+    inp.onkeydown = e => { if (e.key === "Enter") checkInput(); };
+    box.appendChild(inp);
+    const btn = document.createElement("button");
+    btn.className = "btn";
+    btn.textContent = "ثبت پاسخ";
+    btn.onclick = checkInput;
+    box.appendChild(btn);
+    setTimeout(() => inp.focus(), 100);
+  }
+}
+
+function toFa(n) {
+  return String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+function normalize(s) {
+  return String(s).trim()
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[,\s]/g, "");
+}
+
+function lockOptions() {
+  document.querySelectorAll(".option").forEach(b => b.disabled = true);
+  const inp = $("answerInput");
+  if (inp) inp.disabled = true;
+  document.querySelectorAll("#optionsBox .btn").forEach(b => b.disabled = true);
+}
+
+function showFeedback(ok, correctText) {
+  const f = $("feedback");
+  if (ok) {
+    f.textContent = "✅ آفرین! پاسخ درست است.";
+    f.className = "feedback ok";
+  } else {
+    f.textContent = "❌ پاسخ درست: " + correctText;
+    f.className = "feedback no";
+  }
+  $("nextBtn").disabled = false;
+}
+
+function checkMC(i, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  lockOptions();
+  if (i === q.ans) {
+    btn.classList.add("correct"); score++; showFeedback(true);
+  } else {
+    btn.classList.add("wrong");
+    document.querySelectorAll(".option")[q.ans].classList.add("correct");
+    showFeedback(false, q.opts[q.ans]);
+  }
+}
+
+function checkTF(val, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  lockOptions();
+  if (val === q.ans) {
+    btn.classList.add("correct"); score++; showFeedback(true);
+  } else {
+    btn.classList.add("wrong");
+    const correctLabel = q.ans ? "درست" : "غلط";
+    document.querySelectorAll(".option").forEach(b => {
+      if (b.textContent === correctLabel) b.classList.add("correct");
+    });
+    showFeedback(false, correctLabel);
+  }
+}
+
+function checkInput() {
+  if (answered) return;
+  const inp = $("answerInput");
+  const val = normalize(inp.value);
+  if (val === "") { inp.focus(); return; }
+  answered = true;
+  const q = questions[current];
+  lockOptions();
+  if (val === q.ans) {
+    inp.style.borderColor = "#4caf50";
+    inp.style.background = "#d4f8d4";
+    score++; showFeedback(true);
+  } else {
+    inp.style.borderColor = "#f44336";
+    inp.style.background = "#ffd6d6";
+    showFeedback(false, q.display || q.ans);
+  }
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) renderQuestion();
+  else showResult();
+}
+
+function showResult() {
+  $("quizScreen").style.display = "none";
+  $("resultScreen").style.display = "block";
+  $("progressFill").style.width = "100%";
+  const total = questions.length;
+  const pct = Math.round((score / total) * 100);
+  $("scoreNum").textContent = toFa(score);
+  $("scoreTotal").textContent = "از " + toFa(total);
+
+  let color, emoji, title, msg;
+  if (pct >= 90) {
+    color = "linear-gradient(135deg,#43e97b,#38f9d7)";
+    emoji = "🏆"; title = "عالی بود!";
+    msg = "تو در فصل عددهای چهار رقمی استاد هستی!";
+  } else if (pct >= 70) {
+    color = "linear-gradient(135deg,#667eea,#764ba2)";
+    emoji = "🌟"; title = "خیلی خوب!";
+    msg = "تلاش خوبی داشتی، فقط چند نکته را مرور کن.";
+  } else if (pct >= 50) {
+    color = "linear-gradient(135deg,#f6d365,#fda085)";
+    emoji = "👍"; title = "قابل قبول";
+    msg = "با کمی تمرین بیشتر می‌توانی بهتر شوی.";
+  } else {
+    color = "linear-gradient(135deg,#f093fb,#f5576c)";
+    emoji = "💪"; title = "ناامید نشو!";
+    msg = "یک بار دیگر درس را مرور کن و دوباره امتحان بده.";
+  }
+
+  $("scoreCircle").style.background = color;
+  $("resultEmoji").textContent = emoji;
+  $("resultTitle").textContent = title;
+  $("resultMsg").textContent = msg;
+  $("resultDetail").textContent = `درصد موفقیت: ${toFa(pct)}٪`;
+}
+</script>
+</body>
+</html>
